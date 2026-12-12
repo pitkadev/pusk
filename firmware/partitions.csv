@@ -1,0 +1,9 @@
+# The flash of a fresh install. Pusk rewrites the app pool (0xC0000-0x7B0000) itself: every app
+# it caches gets an ota_N partition of its own size. The full image starts with the shop in it.
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x5000
+otadata,  data, ota,      0xe000,   0x2000
+app0,     app,  test,     0x10000,  0xA0000
+coredump, data, coredump, 0xB0000,  0x10000
+Shop,     app,  ota_0,    0xC0000,  0x140000
+spiffs,   data, spiffs,   0x7B0000, 0x50000
