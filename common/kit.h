@@ -22,9 +22,9 @@ static const int HEAD = 22, FOOT = 17;  // height of the header and of the key h
 // colour has to stay typed).
 typedef uint32_t Color;
 
-static const Color BG = 0x0C0F14, SURFACE = 0x1A1F28, SURFACE2 = 0x28303D, OUTLINE = 0x3D4758;
-static const Color TEXT = 0xEEF1F6, TEXT2 = 0xAEB7C5, TEXT3 = 0x768294;
-static const Color GOOD = 0x4ADE80, WARN = 0xFBBF24, BAD = 0xFF6B6B, BLACK = 0x000000, WHITE = 0xFFFFFF;
+static const Color BG = 0x000000, SURFACE = 0x0E1116, SURFACE2 = 0x181C24, OUTLINE = 0x272D38;
+static const Color TEXT = 0xC4CAD3, TEXT2 = 0x8A93A0, TEXT3 = 0x586270;
+static const Color GOOD = 0x34B565, WARN = 0xD29E1C, BAD = 0xD85656, BLACK = 0x000000, WHITE = 0xD6DAE0;
 
 enum Font : uint8_t { F_SMALL, F_BODY, F_TITLE, F_BIG, F_ICON, F_ICONBIG, F_ICON2, F_ICONBIG2, F_COUNT };
 enum Align : uint8_t { LEFT, CENTER, RIGHT };

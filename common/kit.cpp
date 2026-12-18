@@ -19,13 +19,13 @@ struct Theme {
   Color accent;
 };
 const Theme THEMES[] = {
-    {"Blue", 0x5AA9FF}, {"Green", 0x3DDC97}, {"Orange", 0xFF9A3D}, {"Pink", 0xFF7AB6}, {"Lilac", 0xB197FC},
+    {"Blue", 0x4688D0}, {"Green", 0x2FB27A}, {"Orange", 0xD07C30}, {"Pink", 0xCF6294}, {"Lilac", 0x8F7ACC},
 };
 const int THEME_COUNT = sizeof THEMES / sizeof THEMES[0];
 uint8_t theme = 0;
 
 // App tiles take one of these by the name of the app.
-const Color TILES[] = {0xE8590C, 0xD6336C, 0xAE3EC9, 0x7048E8, 0x4263EB, 0x1C7ED6, 0x0C8599, 0x099268, 0x2F9E44, 0xE67700};
+const Color TILES[] = {0x8C3608, 0x801F41, 0x692579, 0x442B8B, 0x283B8D, 0x114C80, 0x07505C, 0x05583E, 0x1C5F29, 0x8A4800};
 
 const int CAP[] = {FONT_SMALL_CAP, FONT_BODY_CAP, FONT_TITLE_CAP, FONT_BIG_CAP};
 
@@ -103,7 +103,7 @@ void extraIcons(const uint8_t *small, size_t smallLen, const uint8_t *big, size_
 }
 
 uint8_t backlightLevel(uint8_t setting) {
-  static const uint8_t levels[] = {18, 45, 85, 140, 255};
+  static const uint8_t levels[] = {6, 16, 35, 70, 140};
   return levels[setting < 5 ? setting : 4];
 }
 
@@ -111,7 +111,7 @@ void setAccent(uint8_t index) { theme = index % THEME_COUNT; }
 int themeCount() { return THEME_COUNT; }
 const char *themeName(int index) { return THEMES[(unsigned)index % THEME_COUNT].name; }
 Color accent() { return THEMES[theme].accent; }
-Color selCard() { return mix(SURFACE, accent(), 0.32f); }
+Color selCard() { return mix(SURFACE, accent(), 0.26f); }
 Color toneColor(Tone t) { return t == T_OK ? GOOD : t == T_WARN ? WARN : t == T_ERROR ? BAD : accent(); }
 
 Color mix(Color a, Color b, float t) {
